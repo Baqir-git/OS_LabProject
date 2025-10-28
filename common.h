@@ -7,9 +7,8 @@
 #define MAX_USERNAME_LEN 32
 #define MAX_PASSWORD_LEN 32
 #define MAX_FILENAME_LEN 256
-#define FILE_CHUNK_SIZE 1024 // Chunk size for file transfer
+#define FILE_CHUNK_SIZE 1024
 
-// Protocol Commands
 typedef enum
 {
     CMD_EXIT = 0,
@@ -21,7 +20,6 @@ typedef enum
     CMD_DELETE
 } CommandType;
 
-// Protocol Responses
 typedef enum
 {
     RES_OK = 200,
@@ -29,26 +27,23 @@ typedef enum
     RES_AUTH_FAIL = 401,
     RES_ALREADY_EXISTS = 409,
     RES_FILE_NOT_FOUND = 404,
-    RES_READY_TO_RECEIVE = 201, // Server ready to receive file data
-    RES_FILE_SIZE = 202,        // Server sending file size for download
-    RES_LIST_START = 203        // Server starting to send file list
+    RES_READY_TO_RECEIVE = 201,
+    RES_FILE_SIZE = 202,     
+    RES_LIST_START = 203  
 } ResponseType;
-
-// Generic message structure for initial communication and metadata
 typedef struct
 {
     CommandType command;
     char username[MAX_USERNAME_LEN];
     char password[MAX_PASSWORD_LEN];
-    char filename[MAX_FILENAME_LEN]; // Added for file management commands
-    long file_size;                  // Added for upload/download metadata
+    char filename[MAX_FILENAME_LEN]; 
+    long file_size;            
 } RequestMessage;
 
-// Simple user structure for server-side persistence
 typedef struct
 {
     char username[MAX_USERNAME_LEN];
     char password[MAX_PASSWORD_LEN];
 } User;
 
-#endif // COMMON_H
+#endif
